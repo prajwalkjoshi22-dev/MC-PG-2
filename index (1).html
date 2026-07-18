@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MC PG — Boys' Hostel in Vidyaranyapura, Mysuru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #F6EFDC;
+    --cream-2: #EFE5C9;
+    --ink: #2B2116;
+    --ink-soft: #5B4F3F;
+    --rust: #B33F2B;
+    --rust-dark: #8F2F1F;
+    --green: #3F5B3D;
+    --gold: #D9A441;
+    --steel: #8D8577;
+    --paper: #FCF9F0;
+    --shadow: rgba(43,33,22,0.18);
+    --radius-note: 4px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  h1,h2,h3{ font-family:'Fraunces', serif; margin:0; color:var(--ink); }
+  a{ color:inherit; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  .wrap{ max-width:1160px; margin:0 auto; padding:0 28px; }
+
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--rust);
+    outline-offset:3px;
+  }
+
+  /* ---------- textured background ---------- */
+  body{
+    background-color:var(--cream);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(43,33,22,0.06) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,239,220,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:2px solid var(--ink);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 28px; max-width:1160px; margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.35rem;
+    letter-spacing:0.01em;
+  }
+  .brand .dabba{ width:30px; height:30px; }
+  .brand small{
+    display:block; font-family:'JetBrains Mono', monospace; font-weight:400;
+    font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-soft);
+  }
+  .nav-links{ display:flex; align-items:center; gap:26px; }
+  .nav-links a{
+    text-decoration:none; font-size:0.92rem; font-weight:600; color:var(--ink-soft);
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{ color:var(--rust); }
+  .nav-cta{
+    background:var(--rust); color:var(--paper); padding:9px 18px; border-radius:2px;
+    font-weight:700; font-size:0.88rem; text-decoration:none;
+    box-shadow:3px 3px 0 var(--ink);
+    transition:transform .12s ease, box-shadow .12s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{ transform:translate(-2px,-2px); box-shadow:5px 5px 0 var(--ink); }
+  .nav-toggle{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:76px 0 70px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px; align-items:center;
+  }
+  .stamp{
+    display:inline-flex; align-items:center; gap:10px;
+    border:2px solid var(--ink); border-radius:999px;
+    padding:7px 16px 7px 8px;
+    font-family:'JetBrains Mono', monospace; font-size:0.78rem; font-weight:700;
+    transform:rotate(-3deg);
+    background:var(--paper);
+    margin-bottom:26px;
+  }
+  .stamp .stars{ color:var(--rust); letter-spacing:1px; }
+  .stamp .circle{
+    width:26px; height:26px; border-radius:50%; background:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:0.7rem; color:var(--ink); border:1.5px solid var(--ink);
+  }
+
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.7rem);
+    line-height:1.04;
+    font-weight:700;
+    max-width:12ch;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--rust); font-weight:600;
+  }
+  .hero .lede{
+    margin-top:22px; font-size:1.12rem; color:var(--ink-soft); max-width:46ch;
+  }
+  .hero .addr{
+    margin-top:18px; font-family:'JetBrains Mono', monospace; font-size:0.85rem;
+    color:var(--ink-soft); display:flex; gap:8px; align-items:flex-start; max-width:40ch;
+  }
+  .hero .addr svg{ flex:none; margin-top:3px; }
+
+  .hero-ctas{ display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:14px 24px; border-radius:2px; font-weight:700; font-size:0.98rem;
+    text-decoration:none; border:2px solid var(--ink); cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease;
+    font-family:'Inter', sans-serif;
+  }
+  .btn-primary{ background:var(--rust); color:var(--paper); box-shadow:4px 4px 0 var(--ink); }
+  .btn-primary:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+  .btn-secondary{ background:var(--paper); color:var(--ink); box-shadow:4px 4px 0 var(--green); border-color:var(--green); }
+  .btn-secondary:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--green); }
+
+  .hero-art{ position:relative; display:flex; justify-content:center; align-items:center; }
+  .hero-art svg{ width:100%; max-width:380px; height:auto; }
+  .hero-art .ring{
+    position:absolute; inset:0; border:2px dashed var(--steel); border-radius:50%;
+    animation:spin 60s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{
+    border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);
+    background:var(--paper);
+  }
+  .trust .wrap{
+    display:flex; flex-wrap:wrap; gap:0;
+    padding:0;
+  }
+  .trust-item{
+    flex:1 1 200px;
+    padding:20px 24px;
+    border-right:1px solid rgba(43,33,22,0.18);
+    display:flex; flex-direction:column; gap:2px;
+  }
+  .trust-item:last-child{ border-right:none; }
+  .trust-item .src{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink-soft); }
+  .trust-item .score{ font-family:'Fraunces', serif; font-weight:700; font-size:1.5rem; }
+  .trust-item .score span{ font-size:0.95rem; color:var(--ink-soft); font-family:'Inter',sans-serif; font-weight:500;}
+
+  /* ---------- SECTION LABELS ---------- */
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:0.78rem; text-transform:uppercase;
+    letter-spacing:0.16em; color:var(--rust); font-weight:700; margin-bottom:10px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:22px; height:2px; background:var(--rust); }
+
+  section{ padding:86px 0; }
+  .section-head{ max-width:640px; margin-bottom:52px; }
+  .section-head h2{ font-size:clamp(1.9rem, 3.4vw, 2.6rem); font-weight:600; }
+  .section-head p{ margin-top:14px; color:var(--ink-soft); font-size:1.05rem; }
+
+  /* ---------- ABOUT / AMENITIES ---------- */
+  .about{ background:var(--cream-2); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); }
+  .about-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:start; }
+  .about-quote{
+    font-family:'Fraunces', serif; font-size:1.5rem; font-weight:500; font-style:italic;
+    line-height:1.4; color:var(--ink); border-left:3px solid var(--rust); padding-left:22px;
+  }
+  .about-quote cite{ display:block; font-style:normal; font-family:'JetBrains Mono',monospace; font-size:0.75rem; margin-top:14px; color:var(--ink-soft); }
+
+  .amenity-list{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .amenity{
+    background:var(--paper); border:2px solid var(--ink); padding:20px 18px; border-radius:3px;
+    box-shadow:3px 3px 0 rgba(43,33,22,0.35);
+  }
+  .amenity svg{ width:30px; height:30px; margin-bottom:12px; color:var(--rust); }
+  .amenity h3{ font-size:1.05rem; font-weight:600; margin-bottom:6px; }
+  .amenity p{ margin:0; font-size:0.9rem; color:var(--ink-soft); }
+
+  /* ---------- REVIEWS / NOTICE BOARD ---------- */
+  .board{ position:relative; }
+  .board-surface{
+    background:
+      repeating-linear-gradient(0deg, rgba(63,91,61,0.08) 0px, rgba(63,91,61,0.08) 1px, transparent 1px, transparent 38px),
+      #E8DCC0;
+    border:2px solid var(--ink);
+    border-radius:4px;
+    padding:52px 40px;
+    box-shadow: inset 0 0 0 8px var(--cream);
+  }
+  .notes{ display:grid; grid-template-columns:repeat(3, 1fr); gap:30px; }
+  .note{
+    background:var(--paper);
+    padding:26px 22px 22px;
+    box-shadow:0 6px 14px var(--shadow);
+    position:relative;
+    font-family:'Fraunces', serif;
+    font-size:1.05rem;
+    line-height:1.45;
+  }
+  .note:nth-child(1){ transform:rotate(-2.2deg); }
+  .note:nth-child(2){ transform:rotate(1.6deg); }
+  .note:nth-child(3){ transform:rotate(-1deg); }
+  .note::before{
+    content:'';
+    position:absolute; top:-12px; left:50%; transform:translateX(-50%) rotate(-8deg);
+    width:44px; height:20px;
+    background:rgba(217,164,65,0.65);
+    border:1px solid rgba(43,33,22,0.15);
+  }
+  .note .quote-mark{ font-size:2rem; color:var(--rust); line-height:0.5; display:block; margin-bottom:6px; font-family:'Fraunces',serif; }
+  .note footer{
+    margin-top:16px; font-family:'JetBrains Mono', monospace; font-size:0.72rem;
+    color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.05em;
+  }
+
+  .other-sources{
+    margin-top:38px; display:flex; flex-wrap:wrap; gap:14px; justify-content:center;
+  }
+  .src-chip{
+    background:var(--paper); border:1.5px solid var(--ink); border-radius:999px;
+    padding:8px 16px; font-family:'JetBrains Mono', monospace; font-size:0.78rem;
+    display:flex; align-items:center; gap:8px;
+  }
+  .src-chip b{ color:var(--rust); }
+
+  /* ---------- LOCATION ---------- */
+  .location{ background:var(--paper); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); }
+  .loc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0; border:2px solid var(--ink); }
+  .loc-info{ padding:44px; background:var(--cream); }
+  .loc-info h3{ font-size:1.5rem; font-weight:600; margin-bottom:18px; }
+  .loc-row{ display:flex; gap:14px; margin-bottom:20px; align-items:flex-start; }
+  .loc-row svg{ flex:none; margin-top:2px; color:var(--rust); }
+  .loc-row .label{ font-family:'JetBrains Mono', monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink-soft); margin-bottom:3px; }
+  .loc-row .value{ font-weight:600; }
+  .loc-row .value a{ text-decoration:none; border-bottom:1.5px solid var(--rust); }
+  iframe{ width:100%; height:100%; min-height:340px; border:0; display:block; filter:sepia(8%); }
+
+  /* ---------- FINAL CTA ---------- */
+  .cta-band{
+    text-align:center; padding:90px 0;
+  }
+  .cta-band .dabba-mini{ width:54px; height:54px; margin:0 auto 20px; display:block; }
+  .cta-band h2{ font-size:clamp(2rem,4vw,2.8rem); max-width:16ch; margin:0 auto; }
+  .cta-band p{ color:var(--ink-soft); margin-top:16px; font-size:1.05rem; }
+  .cta-band .hero-ctas{ justify-content:center; margin-top:30px; }
+
+  /* ---------- FOOTER ---------- */
+  footer.site{
+    background:var(--ink); color:var(--cream); padding:44px 0 30px;
+  }
+  .foot-grid{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:26px; align-items:flex-start; }
+  .foot-brand{ font-family:'Fraunces', serif; font-size:1.3rem; font-weight:700; }
+  .foot-brand small{ display:block; font-family:'JetBrains Mono', monospace; font-weight:400; font-size:0.68rem; letter-spacing:0.12em; color:#C9BFA9; margin-top:6px; text-transform:uppercase; }
+  .foot-col{ font-size:0.88rem; color:#D8CFBB; line-height:1.8; }
+  .foot-col a{ color:#EFE5C9; text-decoration:none; }
+  .foot-bottom{
+    margin-top:36px; padding-top:20px; border-top:1px solid rgba(246,239,220,0.18);
+    font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:#A9A08C;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-art{ order:-1; max-width:220px; margin:0 auto 10px; }
+    .about-grid{ grid-template-columns:1fr; }
+    .amenity-list{ grid-template-columns:1fr 1fr; }
+    .notes{ grid-template-columns:1fr; }
+    .note{ transform:none !important; }
+    .loc-grid{ grid-template-columns:1fr; }
+    .trust .wrap{ flex-direction:column; }
+    .trust-item{ border-right:none; border-bottom:1px solid rgba(43,33,22,0.18); }
+  }
+  @media (max-width:640px){
+    .nav-links{ display:none; }
+    .amenity-list{ grid-template-columns:1fr; }
+    .wrap{ padding:0 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <div class="brand">
+      <svg class="dabba" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="20" cy="8" rx="11" ry="3" fill="#D9A441" stroke="#2B2116" stroke-width="1.6"/>
+        <rect x="9" y="8" width="22" height="8" rx="1" fill="#B33F2B" stroke="#2B2116" stroke-width="1.6"/>
+        <rect x="9" y="16" width="22" height="8" rx="1" fill="#EFE5C9" stroke="#2B2116" stroke-width="1.6"/>
+        <rect x="9" y="24" width="22" height="8" rx="1" fill="#3F5B3D" stroke="#2B2116" stroke-width="1.6"/>
+        <rect x="18" y="3" width="4" height="6" rx="1" fill="#2B2116"/>
+      </svg>
+      <div>MC PG<small>Boys' Hostel · Mysuru</small></div>
+    </div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#location">Location</a>
+    </nav>
+    <a class="nav-cta" href="tel:+919986158340">Call Now</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="stamp">
+          <span class="circle">4.3</span>
+          <span><span class="stars">★★★★☆</span> · 107 Google reviews</span>
+        </div>
+        <h1>A home away from home, for Mysuru's <em>working&nbsp;men</em> &amp; students</h1>
+        <p class="lede">MC PG is a gents' hostel in Vidyaranyapura known for its home-cooked meals, tidy rooms and a genuinely friendly owner &mdash; the same things guests keep mentioning, review after review.</p>
+        <p class="addr">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          94, GS Ramakrishnaiah Main Rd, Industrial Suburb, Vidyaranyapura, Mysuru, Karnataka 570008
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="tel:+919986158340">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            099861 58340
+          </a>
+          <a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&destination=94+GS+Ramakrishnaiah+Main+Rd+Industrial+Suburb+Vidyaranyapura+Mysuru+Karnataka+570008" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            Get Directions
+          </a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="ring"></div>
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="150" cy="60" rx="72" ry="18" fill="#D9A441" stroke="#2B2116" stroke-width="3"/>
+          <rect x="60" y="30" width="20" height="34" rx="4" fill="#2B2116"/>
+          <rect x="78" y="60" width="144" height="52" rx="6" fill="#B33F2B" stroke="#2B2116" stroke-width="3"/>
+          <rect x="78" y="112" width="144" height="52" rx="6" fill="#EFE5C9" stroke="#2B2116" stroke-width="3"/>
+          <rect x="78" y="164" width="144" height="52" rx="6" fill="#3F5B3D" stroke="#2B2116" stroke-width="3"/>
+          <rect x="78" y="216" width="144" height="30" rx="6" fill="#8D8577" stroke="#2B2116" stroke-width="3"/>
+          <circle cx="150" cy="88" r="5" fill="#2B2116"/>
+          <circle cx="150" cy="140" r="5" fill="#2B2116"/>
+          <circle cx="150" cy="192" r="5" fill="#2B2116"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust">
+    <div class="wrap">
+      <div class="trust-item">
+        <span class="src">Google</span>
+        <span class="score">4.3 <span>/ 5 · 107 reviews</span></span>
+      </div>
+      <div class="trust-item">
+        <span class="src">Justdial</span>
+        <span class="score">4.3 <span>/ 5 · 124 votes</span></span>
+      </div>
+      <div class="trust-item">
+        <span class="src">PGO</span>
+        <span class="score">4.0 <span>/ 5 · 1 vote</span></span>
+      </div>
+      <div class="trust-item">
+        <span class="src">Sulekha</span>
+        <span class="score">2.0 <span>/ 5 · 1 review</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT + AMENITIES -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="eyebrow">The Guest Book</div>
+        <p class="about-quote">
+          &ldquo;Amenities are good, along with a friendly owner, location and ambience.&rdquo;
+          <cite>— Google review</cite>
+        </p>
+      </div>
+      <div id="amenities">
+        <div class="amenity-list">
+          <div class="amenity">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2z"/><path d="M6 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/></svg>
+            <h3>Home-cooked mess food</h3>
+            <p>Guests consistently call the food tasty and the atmosphere homely — not the usual hostel canteen.</p>
+          </div>
+          <div class="amenity">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 12h18"/><path d="M8 6V4h8v2"/></svg>
+            <h3>Well-kept rooms</h3>
+            <p>Described as excellent and clean, with a calm environment suited to both study and rest.</p>
+          </div>
+          <div class="amenity">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            <h3>A hands-on, friendly owner</h3>
+            <p>Reviewers repeatedly point to the owner's approachability as a big part of feeling at home.</p>
+          </div>
+          <div class="amenity">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <h3>Vidyaranyapura location</h3>
+            <p>Set on GS Ramakrishnaiah Main Road in Industrial Suburb, near Bindu Bakery, Mysuru.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="board" id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Notice Board</div>
+        <h2>What guests are saying</h2>
+        <p>Straight from Google reviews — pinned up, unedited.</p>
+      </div>
+      <div class="board-surface">
+        <div class="notes">
+          <div class="note">
+            <span class="quote-mark">&ldquo;</span>
+            Homely atmosphere with tasty food.
+            <footer>Google review</footer>
+          </div>
+          <div class="note">
+            <span class="quote-mark">&ldquo;</span>
+            Amenities are good, along with a friendly owner, location and ambience.
+            <footer>Google review</footer>
+          </div>
+          <div class="note">
+            <span class="quote-mark">&ldquo;</span>
+            Excellent rooms, good quality food, nice environment to stay.
+            <footer>Google review</footer>
+          </div>
+        </div>
+        <div class="other-sources">
+          <span class="src-chip">Google <b>4.3</b> · 107</span>
+          <span class="src-chip">Justdial <b>4.3</b> · 124</span>
+          <span class="src-chip">PGO <b>4.0</b> · 1</span>
+          <span class="src-chip">Sulekha <b>2.0</b> · 1</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location" id="location">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Find Us</div>
+        <h2>Vidyaranyapura, Mysuru</h2>
+      </div>
+      <div class="loc-grid">
+        <div class="loc-info">
+          <h3>Visit or call ahead</h3>
+          <div class="loc-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div>
+              <div class="label">Address</div>
+              <div class="value">94, GS Ramakrishnaiah Main Rd, Industrial Suburb, Vidyaranyapura, Mysuru, Karnataka 570008</div>
+            </div>
+          </div>
+          <div class="loc-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <div class="label">Phone</div>
+              <div class="value"><a href="tel:+919986158340">099861 58340</a></div>
+            </div>
+          </div>
+          <div class="loc-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <div class="label">Enquiries</div>
+              <div class="value"><a href="tel:+919019954162">9019954162</a></div>
+            </div>
+          </div>
+          <a class="btn btn-primary" style="margin-top:10px;" href="https://www.google.com/maps/dir/?api=1&destination=94+GS+Ramakrishnaiah+Main+Rd+Industrial+Suburb+Vidyaranyapura+Mysuru+Karnataka+570008" target="_blank" rel="noopener">
+            Open in Google Maps
+          </a>
+        </div>
+        <iframe
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=94%20GS%20Ramakrishnaiah%20Main%20Rd%2C%20Industrial%20Suburb%2C%20Vidyaranyapura%2C%20Mysuru%2C%20Karnataka%20570008&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          title="Map to MC PG">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-band">
+    <div class="wrap">
+      <svg class="dabba-mini" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="20" cy="8" rx="11" ry="3" fill="#D9A441" stroke="#2B2116" stroke-width="1.6"/>
+        <rect x="9" y="8" width="22" height="8" rx="1" fill="#B33F2B" stroke="#2B2116" stroke-width="1.6"/>
+        <rect x="9" y="16" width="22" height="8" rx="1" fill="#EFE5C9" stroke="#2B2116" stroke-width="1.6"/>
+        <rect x="9" y="24" width="22" height="8" rx="1" fill="#3F5B3D" stroke="#2B2116" stroke-width="1.6"/>
+        <rect x="18" y="3" width="4" height="6" rx="1" fill="#2B2116"/>
+      </svg>
+      <h2>Ready to see a room?</h2>
+      <p>Call ahead for tariff, vacancy and move-in details.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="tel:+919986158340">Call 099861 58340</a>
+        <a class="btn btn-secondary" href="tel:+919019954162">Call 9019954162</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">MC PG<small>Gents' Hostel · Mysuru, Karnataka</small></div>
+    </div>
+    <div class="foot-col">
+      94, GS Ramakrishnaiah Main Rd,<br>
+      Industrial Suburb, Vidyaranyapura,<br>
+      Mysuru, Karnataka 570008
+    </div>
+    <div class="foot-col">
+      <a href="tel:+919986158340">099861 58340</a><br>
+      <a href="tel:+919019954162">9019954162</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 MC PG</span>
+    <span>Ratings shown as listed on Google &amp; Justdial at time of writing</span>
+  </div>
+</footer>
+
+</body>
+</html>
